@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/open-property-data/property-listing.schema.json",
+  "title": "Open Property Data listing",
+  "description": "A market-neutral core representation of a real-estate listing. Listing data is not independently verified by this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "listing_id", "property_type", "listing_status", "location", "price", "source"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "0.1.0"},
+    "listing_id": {"type": "string", "minLength": 1},
+    "property_type": {"enum": ["apartment", "house", "land", "commercial", "other"]},
+    "listing_status": {"enum": ["active", "under_offer", "sold", "rented", "withdrawn", "unknown"]},
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["country_code"],
+      "properties": {
+        "country_code": {"type": "string", "pattern": "^[A-Z]{2}$"},
+        "region": {"type": "string"},
+        "city": {"type": "string"},
+        "locality": {"type": "string"},
+        "postal_code": {"type": "string"}
+      }
+    },
+    "area": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit", "kind"],
+      "properties": {
+        "value": {"type": "number", "exclusiveMinimum": 0},
+        "unit": {"enum": ["square_metre", "square_foot", "acre", "hectare"]},
+        "kind": {"enum": ["carpet", "built_up", "gross", "plot", "unknown"]}
+      }
+    },
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "currency", "price_type"],
+      "properties": {
+        "amount": {"type": "number", "minimum": 0},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "price_type": {"enum": ["asking", "sale", "rent_monthly", "rent_yearly", "price_on_request"]}
+      }
+    },
+    "bedrooms": {"type": "integer", "minimum": 0},
+    "bathrooms": {"type": "integer", "minimum": 0},
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "value", "provided_by"],
+        "properties": {
+          "key": {"type": "string", "minLength": 1},
+          "value": {},
+          "provided_by": {"enum": ["listing_source", "owner", "agent", "independent_verification"]},
+          "evidence_url": {"type": "string", "format": "uri"}
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "last_checked"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "format": "uri"},
+        "last_checked": {"type": "string", "format": "date"}
+      }
+    }
+  }
+}
