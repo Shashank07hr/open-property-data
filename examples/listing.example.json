@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1.0",
+  "listing_id": "provider-12345",
+  "property_type": "apartment",
+  "listing_status": "active",
+  "location": {
+    "country_code": "IN",
+    "locality": "Bandra West",
+    "city": "Mumbai"
+  },
+  "area": {
+    "value": 125,
+    "unit": "square_metre",
+    "kind": "built_up"
+  },
+  "price": {
+    "amount": 42000000,
+    "currency": "INR",
+    "price_type": "asking"
+  },
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "details": [
+    {
+      "key": "parking_spaces",
+      "value": 1,
+      "provided_by": "listing_source"
+    }
+  ],
+  "source": {
+    "name": "Example Realty",
+    "url": "https://example.com/listings/12345",
+    "last_checked": "2026-12-18"
+  }
+}
